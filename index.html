@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>For Pooja</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💖</text></svg>">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,300;1,9..144,500&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c1026;--bg2:#2d1738;--rose:#f0788f;--gold:#f3d9a6;--ivory:#fff4ec;--mute:#c9b3c9;
+--serif:'Fraunces',Georgia,serif;--sans:'Nunito',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:radial-gradient(120% 90% at 50% 0%,var(--bg2),var(--bg));color:var(--ivory);font-family:var(--sans);line-height:1.6;overflow-x:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px 20px}
+h1,h2{font-family:var(--serif);font-weight:300;font-style:italic;letter-spacing:.2px}
+h1{font-size:clamp(2.4rem,8vw,4.4rem);line-height:1.1;color:var(--gold);text-align:center}
+.sub{color:var(--mute);text-align:center;margin:12px 0 28px;max-width:34ch}
+.hidden{display:none!important}
+/* login */
+#login{display:flex;flex-direction:column;align-items:center;width:100%;max-width:360px}
+#login form{width:100%;display:grid;gap:12px}
+input{width:100%;padding:14px 16px;border-radius:12px;border:1px solid #ffffff30;background:#ffffff0f;color:var(--ivory);font:inherit;font-size:1rem}
+input:focus,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.btn{padding:14px 22px;border:0;border-radius:999px;background:var(--rose);color:#2a0f1b;font:600 1rem var(--sans);cursor:pointer;transition:transform .15s}
+.btn:hover{transform:scale(1.04)}
+.btn.ghost{background:transparent;color:var(--gold);border:1px solid var(--gold)}
+#err{color:#ffb3c1;min-height:1.5em;text-align:center;font-size:.95rem}
+.hint{font-size:.85rem;color:var(--mute);text-align:center;margin-top:14px}
+/* menu */
+#home{width:100%;max-width:760px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;width:100%;margin-top:8px}
+.opt{text-align:left;padding:22px;border-radius:18px;border:1px solid #ffffff25;background:#ffffff0c;color:var(--ivory);cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+.opt:hover{border-color:var(--rose);background:#ffffff16}
+.opt b{display:block;font:italic 400 1.35rem var(--serif);color:var(--gold);margin-bottom:4px}
+.opt span{color:var(--mute);font-size:.92rem}
+.opt.big{grid-column:1/-1;border-color:var(--rose);background:#f0788f1c}
+/* panels */
+#panel{width:100%;max-width:640px;text-align:center}
+#panel h2{font-size:clamp(1.8rem,6vw,2.6rem);color:var(--gold);margin-bottom:18px}
+.card{padding:34px 26px;border-radius:20px;background:#ffffff10;border:1px solid #ffffff20;min-height:150px;display:flex;align-items:center;justify-content:center;font:italic 300 clamp(1.3rem,4.5vw,1.8rem)/1.4 var(--serif)}
+.row{display:flex;gap:12px;justify-content:center;margin-top:20px;flex-wrap:wrap}
+.count{color:var(--mute);font-size:.9rem;margin-top:12px}
+#letter{white-space:pre-wrap;text-align:left;font:300 1.15rem/1.8 var(--serif);min-height:260px;padding:28px;border-radius:16px;background:#fff4ec12;border:1px solid #ffffff20}
+.tl{text-align:left;border-left:2px solid var(--rose);padding-left:20px;display:grid;gap:22px}
+.tl small{color:var(--rose);font-weight:600}
+.tl p{font-family:var(--serif);font-size:1.15rem}
+#ask{position:relative;height:120px;width:100%}
+#ask .btn{position:absolute;top:30px}
+#yes{left:calc(50% - 110px)}
+#no{left:calc(50% + 10px);background:#ffffff18;color:var(--ivory)}
+#answer{font:italic 300 clamp(1.8rem,7vw,3rem)/1.2 var(--serif);color:var(--gold)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<main>
+
+<section id="login">
+  <h1>Hy My Bebu Pooja</h1>
+  <p class="sub">I made something just for you. Open it with our secret words.</p>
+  <form id="f" autocomplete="off">
+    <input id="u" placeholder="Username" aria-label="Username" autocapitalize="characters">
+    <input id="p" type="password" placeholder="Password" aria-label="Password">
+    <button class="btn" type="submit">Open</button>
+    <div id="err" role="alert"></div>
+  </form>
+  <p class="hint">Hint: it is what I always want to tell you.</p>
+</section>
+
+<section id="home" class="hidden">
+  <h1>Pooja, this is for you</h1>
+  <p class="sub" style="margin-inline:auto">Pick anything. Everything here is true.</p>
+  <div class="grid">
+    <button class="opt" data-go="reasons"><b>Why I love you</b><span>Reasons, one at a time</span></button>
+    <button class="opt" data-go="letter"><b>A letter</b><span>Written for you, only you</span></button>
+    <button class="opt" data-go="story"><b>Our story</b><span>Moments I keep close</span></button>
+    <button class="opt big" data-go="ask"><b>One important question</b><span>Open this one last</span></button>
+  </div>
+</section>
+
+<section id="panel" class="hidden"></section>
+</main>
+
+<script>
+/* ====== EDIT THIS PART: make it personal ====== */
+const CONFIG = {
+  yourName: "Pankaj",
+  reasons: [
+    "You make ordinary days feel special.",
+    "Your smile fixes my worst days.",
+    "You believe in me even when I doubt myself.",
+    "With you, home is a person, not a place.",
+    "I want to grow old laughing with you."
+  ],
+  letter: "My dearest Pooja,\n\nSome people say love is a big moment. For me, it is a thousand small ones: your voice, your laugh, the way you make everything feel lighter.\n\nI am a DevOps engineer. I spend my days making sure things keep running, no matter what. That is exactly how I want to love you: every day, without downtime.\n\nThank you for being you.\n\nForever yours,\nPankaj",
+  story: [
+    ["The day we met", "I did not know yet that my life was about to change."],
+    ["The first time I knew", "Something in me said: it is her."],
+    ["Today", "I love you more than I did yesterday, and less than I will tomorrow."]
+  ]
+};
+/* ================================================ */
+
+const HASH = "8c367475c0cb2da21399b9440cf58239b431e87a3efebe02f2ed474f3795c14f";
+const $ = s => document.querySelector(s);
+const norm = s => s.trim().replace(/\s+/g," ").toUpperCase();
+
+async function sha(t){
+  if(!(window.crypto&&crypto.subtle)) return t==="LOVE:MYLOVE" ? HASH : "";
+  const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t));
+  return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+
+$("#f").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const h = await sha(norm($("#u").value)+":"+norm($("#p").value));
+  if(h===HASH){ $("#login").classList.add("hidden"); $("#home").classList.remove("hidden"); burst(60); }
+  else { $("#err").textContent = "Not quite, Bebu. Try the words you know by heart."; }
+});
+
+document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>show(b.dataset.go));
+
+function show(name){
+  const p = $("#panel");
+  $("#home").classList.add("hidden"); p.classList.remove("hidden");
+  const back = '<div class="row"><button class="btn ghost" id="back">Back</button></div>';
+  if(name==="reasons"){
+    let i=0; const r=CONFIG.reasons;
+    p.innerHTML='<h2>Why I love you</h2><div class="card" id="rc"></div><div class="count" id="cnt"></div><div class="row"><button class="btn" id="nx">Another reason</button></div>'+back;
+    const draw=()=>{$("#rc").textContent=r[i%r.length];$("#cnt").textContent=`Reason ${(i%r.length)+1} of ${r.length}`};
+    draw(); $("#nx").onclick=()=>{i++;draw();burst(8)};
+  }
+  if(name==="letter"){
+    p.innerHTML='<h2>A letter for you</h2><div id="letter" aria-live="polite"></div>'+back;
+    let k=0; const t=CONFIG.letter, el=$("#letter");
+    const iv=setInterval(()=>{ if(!document.body.contains(el)||k>=t.length){clearInterval(iv);return} el.textContent=t.slice(0,++k)},35);
+    el.onclick=()=>{clearInterval(iv);el.textContent=t};
+  }
+  if(name==="story"){
+    p.innerHTML='<h2>Our story</h2><div class="tl">'+CONFIG.story.map(s=>`<div><small>${s[0]}</small><p>${s[1]}</p></div>`).join("")+'</div>'+back;
+  }
+  if(name==="ask"){
+    p.innerHTML='<h2>Pooja,</h2><p class="sub" style="margin-inline:auto">I have one question, and my whole heart is in it.</p><div id="ask"><button class="btn" id="yes">Yes, I will marry you</button><button class="btn" id="no">No</button></div><div id="answer"></div>';
+    const no=$("#no"), box=$("#ask");
+    const run=()=>{no.style.left=Math.random()*(box.clientWidth-no.offsetWidth)+"px";no.style.top=Math.random()*80+"px"};
+    no.addEventListener("mouseenter",run); no.addEventListener("touchstart",e=>{e.preventDefault();run()}); no.addEventListener("click",run);
+    $("#yes").onclick=()=>{
+      box.classList.add("hidden");
+      $("#answer").innerHTML="She said yes. 💍<br><small style='font:400 1rem var(--sans);color:var(--ivory)'>I love you, Pooja. Forever, with no downtime.</small>";
+      burst(220);
+    };
+  }
+  const bk=$("#back"); if(bk) bk.onclick=()=>{p.classList.add("hidden");$("#home").classList.remove("hidden")};
+}
+
+/* floating hearts */
+const cv=$("#fx"), cx=cv.getContext("2d"); let hs=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight} size(); addEventListener("resize",size);
+function burst(n){for(let i=0;i<n;i++)hs.push({x:Math.random()*cv.width,y:cv.height+20,s:8+Math.random()*18,v:.6+Math.random()*1.8,d:Math.random()*6,c:Math.random()<.5?"#f0788f":"#f3d9a6"})}
+const still=matchMedia("(prefers-reduced-motion:reduce)").matches;
+setInterval(()=>{if(!still)burst(1)},900);
+(function loop(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  hs=hs.filter(h=>h.y>-30);
+  for(const h of hs){h.y-=h.v;h.d+=.03;const x=h.x+Math.sin(h.d)*14;
+    cx.globalAlpha=.55;cx.fillStyle=h.c;cx.font=h.s+"px serif";cx.fillText("♥",x,h.y)}
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
